@@ -214,29 +214,29 @@ The application uses a **Dual-Layer Cognitive Engine** to ensure high accuracy a
 
 ```mermaid
 graph TD
-    User([User Upload]) -->|Drag & Drop| UI[Frontend UI]
-    UI -->|If PDF| PDFConv[Client-Side PDF→Image]
-    UI -->|Image| API[Next.js API Route]
+    User(["User Upload"]) -->|Drag & Drop| UI["Frontend UI"]
+    UI -->|If PDF| PDFConv["Client-Side PDF→Image"]
+    UI -->|Image| API["Next.js API Route"]
     PDFConv -->API
 
     subgraph "Layer 1: OCR (The Eyes)"
     direction TB
-    API -->|Route Request| Router{Provider Router}
-    Router -->|Recommended| Groq[Groq Llama Vision]
-    Router -->|Complex Layouts| GLM[GLM-OCR]
-    Router -->|Fallback| Gemini[Gemini Vision]
+    API -->|Route Request| Router{"Provider Router"}
+    Router -->|Recommended| Groq["Groq Llama Vision"]
+    Router -->|Complex Layouts| GLM["GLM-OCR"]
+    Router -->|Fallback| Gemini["Gemini Vision"]
     end
 
     subgraph "Layer 2: Extraction (The Brain)"
-    Groq -->|Raw Text + Layout| Extractor[LLM Extraction]
+    Groq -->|Raw Text + Layout| Extractor["LLM Extraction"]
     GLM -->|Raw Markdown| Extractor
     Gemini -->|Raw Text| Extractor
-    Extractor -->|Deep Reasoning| Llama[Llama-3-70b / Gemini]
-    Llama -->|JSON Structure| Schema[Zod Schema Validation]
+    Extractor -->|Deep Reasoning| Llama["Llama-3-70b / Gemini"]
+    Llama -->|JSON Structure| Schema["Zod Schema Validation"]
     end
 
-    Schema -->|Validated Data| Excel[Excel Report (.xlsx)]
-    Schema -->|Validated Data| JSON[JSON Export]
+    Schema -->|Validated Data| Excel["Excel Report (.xlsx)"]
+    Schema -->|Validated Data| JSON["JSON Export"]
 ```
 
 ### 1. Input Layer
